@@ -1,0 +1,37 @@
+{
+  "name": "arovia-motion-ad",
+  "version": "1.0.0",
+  "description": "Arovia Studio - Web Development Agency Motion Graphics Ad",
+  "type": "module",
+  "scripts": {
+    "start": "remotion studio",
+    "build": "remotion render src/index.ts AroviaAd output/ad.mp4 --concurrency=4",
+    "build:prores": "remotion render src/index.ts AroviaAd output/ad.mov --codec=prores --profiles=422",
+    "build:lighthouse": "remotion render src/index.ts AroviaAd output/ad-lighthouse.mp4 --image-format=png --jpeg-quality=100",
+    "still": "remotion still src/index.ts AroviaAd output/frame.png --frame=150",
+    "check": "remotion check"
+  },
+  "dependencies": {
+    "remotion": "4.0.145",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "@remotion/tailwind": "4.0.145",
+    "@remotion/three": "4.0.145",
+    "three": "0.162.0",
+    "gsap": "3.12.5",
+    "zod": "3.22.4",
+    "tailwindcss": "3.4.1",
+    "postcss": "8.4.35",
+    "autoprefixer": "10.4.17"
+  },
+  "devDependencies": {
+    "@remotion/cli": "4.0.145",
+    "@remotion/eslint-config": "4.0.145",
+    "@types/react": "18.2.0",
+    "@types/react-dom": "18.2.0",
+    "@types/three": "0.162.0",
+    "typescript": "5.3.3",
+    "eslint": "8.56.0",
+    "prettier": "3.2.5"
+  }
+}

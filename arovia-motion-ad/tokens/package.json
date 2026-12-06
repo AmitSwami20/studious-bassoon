@@ -1,0 +1,65 @@
+{
+  "name": "@arovia/motion-tokens",
+  "version": "1.0.0",
+  "description": "Arovia Studio Motion Design System - Design Tokens",
+  "main": "build/js/tokens.js",
+  "module": "build/js/tokens.js",
+  "types": "build/js/tokens.d.ts",
+  "sideEffects": false,
+  "scripts": {
+    "build": "node build.js",
+    "watch": "nodemon --watch design-tokens.json --exec \"npm run build\"",
+    "clean": "rm -rf build",
+    "prepublishOnly": "npm run clean && npm run build"
+  },
+  "keywords": [
+    "design-tokens",
+    "style-dictionary",
+    "motion-design",
+    "arovia-studio",
+    "design-system"
+  ],
+  "author": "Arovia Studio",
+  "license": "MIT",
+  "devDependencies": {
+    "style-dictionary": "^4.0.0",
+    "nodemon": "^3.0.0"
+  },
+  "styleDictionary": {
+    "source": ["design-tokens.json"],
+    "platforms": {
+      "css": {
+        "transformGroup": "css",
+        "buildPath": "build/css/",
+        "files": [{
+          "destination": "variables.css",
+          "format": "css/variables"
+        }]
+      },
+      "scss": {
+        "transformGroup": "scss",
+        "buildPath": "build/scss/",
+        "files": [{
+          "destination": "_variables.scss",
+          "format": "scss/variables"
+        }]
+      },
+      "js": {
+        "transformGroup": "js",
+        "buildPath": "build/js/",
+        "files": [{
+          "destination": "tokens.js",
+          "format": "javascript/module"
+        }]
+      },
+      "json": {
+        "transformGroup": "js",
+        "buildPath": "build/json/",
+        "files": [{
+          "destination": "tokens.json",
+          "format": "json/nested"
+        }]
+      }
+    }
+  }
+}

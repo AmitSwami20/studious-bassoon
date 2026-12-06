@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arovia Studio — Motion Ad</title>
+  <meta name="description" content="Arovia Studio - We build digital products that scale">
+  <meta property="og:title" content="Arovia Studio — We build digital products that scale">
+  <meta property="og:description" content="Custom web applications, product strategy, DevOps & cloud, design systems">
+  <meta property="og:type" content="video">
+  <meta property="og:video" content="https://arovia.studio/ad/arovia-studio-ad.mp4">
+  <meta property="og:video:width" content="1080">
+  <meta property="og:video:height" content="1920">
+  <meta name="twitter:card" content="player">
+  <meta name="twitter:player" content="https://arovia.studio/ad/arovia-studio-ad.mp4">
+  <meta name="twitter:player:width" content="1080">
+  <meta name="twitter:player:height" content="1920">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- GSAP & Plugins -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+
+  <style>
+    /* ==================== CSS CUSTOM PROPERTIES (Design Tokens) ==================== */
+    :root {
+      /* Colors */
+      --color-brand-primary: #00D4AA;
+      --color-brand-primary-dark: #00A888;
+      --color-brand-primary-light: #33E8C4;
+      --color-brand-secondary: #6366F1;
+      --color-brand-accent: #F59E0B;
+      --color-brand-accent-2: #EC4899;
+
+      --color-neutral-950: #030712;
+      --color-neutral-900: #0F172A;
+      --color-neutral-800: #1E293B;
+      --color-neutral-700: #334155;
+      --color-neutral-600: #475569;
+      --color-neutral-500: #64748B;
+      --color-neutral-400: #94A3B8;
+      --color-neutral-300: #CBD5E1;
+      --color-neutral-200: #E2E8F0;
+      --color-neutral-100: #F1F5F9;
+      --color-neutral-50: #F8FAFC;
+
+      --color-bg-primary: var(--color-neutral-950);
+      --color-bg-secondary: var(--color-neutral-900);
+      --color-bg-card: rgba(15, 23, 42, 0.8);
+      --color-bg-glass: rgba(15, 23, 42, 0.7);
+
+      --color-text-primary: var(--color-neutral-50);
+      --color-text-secondary: var(--color-neutral-400);
+      --color-text-muted: var(--color-neutral-600);
+
+      --color-border: var(--color-neutral-700);
+      --color-border-focus: var(--color-brand-primary);
+
+      /* Gradients */
+      --gradient-primary: linear-gradient(135deg, var(--color-brand-primary) 0%, var(--color-brand-secondary) 100%);
+      --gradient-hero: radial-gradient(ellipse at 50% 0%, rgba(0, 212, 170, 0.15) 0%, transparent 70%),
+                       radial-gradient(ellipse at 50% 100%, rgba(99, 102, 241, 0.1) 0%, transparent 60%);
+
+      /* Typography */
+      --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+      --font-body: 'Inter', 'IBM Plex Sans', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', monospace;
+      --font-accent: 'Syne', 'Space Grotesk', sans-serif;
+
+      --weight-light: 300;
+      --weight-regular: 400;
+      --weight-medium: 500;
+      --weight-semibold: 600;
+      --weight-bold: 700;
+      --weight-extrabold: 800;
+
+      /* Spacing */
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+      --space-20: 5rem;
+      --space-24: 6rem;
+
+      /* Border Radius */
+      --radius-sm: 0.25rem;
+      --radius-md: 0.375rem;
+      --radius-lg: 0.5rem;
+      --radius-xl: 0.75rem;
+      --radius-2xl: 1rem;
+      --radius-full: 9999px;
+
+      /* Shadows */
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+      --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.5), 0 8px 10px -6px rgb(0 0 0 / 0.4);
+      --shadow-glow: 0 0 40px rgb(0 212 170 / 0.3);
+      --shadow-glow-strong: 0 0 80px rgb(0 212 170 / 0.5), 0 0 160px rgb(99 102 241 / 0.2);
+
+      /* Motion */
+      --duration-instant: 0ms;
+      --duration-fast: 150ms;
+      --duration-normal: 300ms;
+      --duration-slow: 500ms;
+      --duration-slower: 700ms;
+      --duration-cinematic: 1000ms;
+
+      --ease-linear: linear;
+      --ease-in: cubic-bezier(0.4, 0, 1, 1);
+      --ease-out: cubic-bezier(0, 0, 0.2, 1);
+      --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-spring-soft: cubic-bezier(0.25, 1.2, 0.5, 1);
+      --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-circ-out: cubic-bezier(0.08, 0.82, 0.17, 1);
+      --ease-back-out: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-elastic: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+      /* Video Specs */
+      --video-width: 1080;
+      --video-height: 1920;
+      --video-fps: 60;
+      --video-duration: 15;
+    }
+
+    /* ==================== RESET & BASE ==================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--color-bg-primary);
+      color: var(--color-text-primary);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ==================== AD CONTAINER ==================== */
+    #ad-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: 1080px;
+      max-height: 1920px;
+      margin: 0 auto;
+      background: var(--color-bg-primary);
+      overflow: hidden;
+    }
+
+    /* Full-screen mode for standalone viewing */
+    .fullscreen #ad-container {
+      max-width: none;
+      max-height: none;
+    }
+
+    /* ==================== BACKGROUND LAYERS ==================== */
+    .bg-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-base {
+      background: var(--color-bg-primary);
+    }
+
+    .bg-gradient {
+      background: var(--gradient-hero);
+      opacity: 0.8;
+    }
+
+    .bg-floating-shapes {
+      overflow: hidden;
+    }
+
+    .floating-shape {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(40px);
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    .shape-1 { width: 300px; height: 300px; background: var(--color-brand-primary); opacity: 0.08; }
+    .shape-2 { width: 200px; height: 200px; background: var(--color-brand-secondary); opacity: 0.07; border-radius: 8px; transform: rotate(45deg); }
+    .shape-3 { width: 150px; height: 150px; background: var(--color-brand-accent); opacity: 0.06; clip-path: polygon(50% 0%, 0% 100%, 100% 100%); }
+    .shape-4 { width: 400px; height: 400px; background: var(--color-brand-primary); opacity: 0.05; }
+    .shape-5 { width: 120px; height: 120px; background: var(--color-brand-secondary); opacity: 0.08; border-radius: 8px; transform: rotate(45deg); }
+    .shape-6 { width: 180px; height: 180px; background: var(--color-brand-accent); opacity: 0.05; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); }
+
+    .bg-grid {
+      opacity: 0.04;
+      background-image:
+        linear-gradient(rgba(0, 212, 170, 0.5) 0.5px, transparent 0.5px),
+        linear-gradient(90deg, rgba(0, 212, 170, 0.5) 0.5px, transparent 0.5px);
+      background-size: 60px 60px;
+      animation: gridPulse 8s ease-in-out infinite;
+    }
+
+    @keyframes gridPulse {
+      0%, 100% { opacity: 0.03; }
+      50% { opacity: 0.05; }
+    }
+
+    .bg-scanlines {
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.03) 2px,
+        rgba(0, 0, 0, 0.03) 4px
+      );
+      opacity: 0.3;
+      animation: scanlines 4s linear infinite;
+    }
+
+    @keyframes scanlines {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(100%); }
+    }
+
+    .bg-vignette {
+      background: radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.6) 100%);
+      pointer-events: none;
+    }
+
+    .bg-noise {
+      opacity: 0.015;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    /* ==================== CONTENT LAYER ==================== */
+    .content-layer {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.3s var(--ease-out), visibility 0.3s;
+    }
+
+    .scene.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    /* ==================== TYPOGRAPHY UTILITIES ==================== */
+    .text-display { font-family: var(--font-display); }
+    .text-body { font-family: var(--font-body); }
+    .text-mono { font-family: var(--font-mono); }
+    .text-accent { font-family: var(--font-accent); }
+
+    .weight-light { font-weight: var(--weight-light); }
+    .weight-regular { font-weight: var(--weight-regular); }
+    .weight-medium { font-weight: var(--weight-medium); }
+    .weight-semibold { font-weight: var(--weight-semibold); }
+    .weight-bold { font-weight: var(--weight-bold); }
+    .weight-extrabold { font-weight: var(--weight-extrabold); }
+
+    .tracking-tight { letter-spacing: -0.02em; }
+    .tracking-normal { letter-spacing: 0; }
+    .tracking-wide { letter-spacing: 0.02em; }
+    .tracking-wider { letter-spacing: 0.1em; }
+    .tracking-widest { letter-spacing: 0.2em; }
+
+    .text-uppercase { text-transform: uppercase; }
+
+    .text-primary { color: var(--color-text-primary); }
+    .text-secondary { color: var(--color-text-secondary); }
+    .text-muted { color: var(--color-text-muted); }
+    .text-brand { color: var(--color-brand-primary); }
+    .text-brand-secondary { color: var(--color-brand-secondary); }
+    .text-accent { color: var(--color-brand-accent); }
+
+    /* ==================== LOGO ==================== */
+    .logo-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .logo-mark {
+      width: 80px;
+      height: 80px;
+      border-radius: 20px;
+      background: var(--gradient-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-glow), var(--shadow-glow-strong);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-mark::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 24px;
+      border: 2px solid var(--color-brand-primary);
+      opacity: 0;
+      filter: blur(8px);
+      animation: logoGlow 2s ease-out forwards;
+    }
+
+    @keyframes logoGlow {
+      0% { opacity: 0; transform: scale(0.5); }
+      50% { opacity: 0.6; }
+      100% { opacity: 0; transform: scale(1.5); }
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      color: var(--color-bg-primary);
+    }
+
+    .logo-name {
+      display: flex;
+      align-items: baseline;
+      gap: 2px;
+    }
+
+    .logo-brand {
+      font-size: 36px;
+      font-weight: var(--weight-extrabold);
+      letter-spacing: -0.02em;
+      color: var(--color-text-primary);
+    }
+
+    .logo-tag {
+      font-size: 18px;
+      font-weight: var(--weight-regular);
+      letter-spacing: 0.15em;
+      color: var(--color-brand-primary);
+      text-transform: uppercase;
+    }
+
+    .logo-tagline {
+      font-size: 14px;
+      font-weight: var(--weight-regular);
+      letter-spacing: 0.08em;
+      color: var(--color-text-secondary);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* ==================== KINETIC TEXT ==================== */
+    .kinetic-text {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 90%;
+      text-align: center;
+    }
+
+    .kinetic-text .char {
+      display: inline-block;
+      transform-origin: center bottom;
+      will-change: transform, opacity;
+      opacity: 0;
+      transform: translateY(50px) rotateX(90deg);
+    }
+
+    .kinetic-text .word {
+      display: inline-block;
+      transform: translateY(30px);
+      opacity: 0;
+      margin-right: 0.3em;
+    }
+
+    .kinetic-text.line {
+      display: block;
+      width: 100%;
+    }
+
+    /* ==================== SERVICE CARDS ==================== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      width: 100%;
+      max-width: 800px;
+      padding: 0 24px;
+    }
+
+    .service-card {
+      position: relative;
+      aspect-ratio: 1 / 0.6;
+      border-radius: 24px;
+      background: var(--color-bg-card);
+      backdrop-filter: blur(20px);
+      border: 1px solid transparent;
+      box-shadow: var(--shadow-xl);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 32px;
+      text-align: center;
+      overflow: hidden;
+      transform: perspective(1000px) rotateY(90deg) scale(0.7);
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      border: 1px solid currentColor;
+      opacity: 0.25;
+    }
+
+    .service-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 0 30px currentColor;
+    }
+
+    .service-title {
+      font-size: 28px;
+      font-weight: var(--weight-extrabold);
+      letter-spacing: -0.02em;
+      color: var(--color-text-primary);
+    }
+
+    .service-desc {
+      font-size: 16px;
+      font-weight: var(--weight-regular);
+      line-height: 1.5;
+      color: var(--color-text-secondary);
+      max-width: 90%;
+    }
+
+    /* Card color variants */
+    .service-card.web { border-color: var(--color-brand-primary); color: var(--color-brand-primary); }
+    .service-card.strategy { border-color: var(--color-brand-secondary); color: var(--color-brand-secondary); }
+    .service-card.devops { border-color: var(--color-brand-accent); color: var(--color-brand-accent); }
+    .service-card.design { border-color: var(--color-brand-accent-2); color: var(--color-brand-accent-2); }
+
+    /* ==================== TECH STACK ORBIT ==================== */
+    .tech-orbit {
+      position: relative;
+      width: 760px;
+      height: 760px;
+      margin: 0 auto;
+    }
+
+    .tech-center-glow {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 212, 170, 0.3) 0%, transparent 70%);
+      filter: blur(20px);
+      pointer-events: none;
+    }
+
+    .tech-badge {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 72px; height: 72px;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: var(--font-display);
+      font-weight: var(--weight-bold);
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(10px);
+      will-change: transform;
+      transition: transform 0.1s linear;
+    }
+
+    .tech-badge .icon { font-size: 28px; line-height: 1; }
+    .tech-badge .label {
+      font-size: 12px;
+      font-weight: var(--weight-semibold);
+      color: var(--color-text-primary);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .tech-badge.react { background: linear-gradient(135deg, #61DAFB 0%, #61DAFB 100%); color: #030712; }
+    .tech-badge.nextjs { background: linear-gradient(135deg, #61DAFB 0%, #000 100%); color: #030712; }
+    .tech-badge.typescript { background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(49, 120, 198, 0.4); color: #3178C6; }
+    .tech-badge.nodejs { background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(51, 153, 51, 0.4); color: #339933; }
+    .tech-badge.postgresql { background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(65, 105, 225, 0.4); color: #4169E1; }
+    .tech-badge.aws { background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(255, 153, 0, 0.4); color: #FF9900; }
+    .tech-badge.docker { background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(36, 150, 237, 0.4); color: #2496ED; }
+    .tech-badge.graphql { background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(225, 0, 152, 0.4); color: #E10098; }
+    .tech-badge.tailwind { background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(6, 182, 212, 0.4); color: #06B6D4; }
+    .tech-badge.prisma { background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(45, 55, 72, 0.4); color: #2D3748; }
+
+    .tech-orbit-path {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      border: 0.5px solid rgba(0, 212, 170, 0.15);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    /* ==================== STAT COUNTERS ==================== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px 60px;
+      width: 100%;
+      max-width: 800px;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+      transform: translateY(60px) scale(0.8);
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    .stat-value {
+      display: flex;
+      align-items: flex-start;
+      gap: 4px;
+      font-family: var(--font-accent);
+      font-size: 88px;
+      font-weight: var(--weight-extrabold);
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .stat-suffix {
+      font-size: 36px;
+      font-weight: var(--weight-semibold);
+      margin-top: 8px;
+    }
+
+    .stat-label {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: var(--weight-medium);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+    }
+
+    .stat-item.projects .stat-value { color: var(--color-brand-primary); }
+    .stat-item.team .stat-value { color: var(--color-brand-secondary); }
+    .stat-item.retention .stat-value { color: var(--color-brand-accent); }
+    .stat-item.roi .stat-value { color: var(--color-brand-accent-2); }
+
+    /* ==================== CTA BUTTON ==================== */
+    .cta-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .cta-button {
+      position: relative;
+      padding: 20px 56px;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: var(--weight-bold);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--color-bg-primary);
+      background: var(--gradient-primary);
+      border: none;
+      border-radius: 100px;
+      cursor: pointer;
+      box-shadow: var(--shadow-glow), var(--shadow-glow-strong), 0 20px 40px rgba(0,0,0,0.3);
+      overflow: hidden;
+      transform: scale(1);
+      will-change: transform;
+    }
+
+    .cta-button::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--color-brand-secondary) 0%, var(--color-brand-primary) 100%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .cta-button:hover::before { opacity: 1; }
+    .cta-button:active { transform: scale(0.96); }
+
+    .cta-button span { position: relative; z-index: 1; }
+
+    .cta-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--color-text-muted);
+      font-family: var(--font-body);
+      font-size: 14px;
+    }
+
+    .cta-arrow svg {
+      animation: arrowBounce 1.5s ease-in-out infinite;
+    }
+
+    @keyframes arrowBounce {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(6px); }
+    }
+
+    /* ==================== FINAL LOCKUP ==================== */
+    .final-lockup {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      text-align: center;
+      transform: translateY(40px);
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    .final-mark {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: var(--gradient-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 40px rgba(0, 212, 170, 0.4);
+    }
+
+    .final-mark svg { width: 32px; height: 32px; color: var(--color-bg-primary); }
+
+    .final-name {
+      display: flex;
+      align-items: baseline;
+      gap: 2px;
+    }
+
+    .final-brand {
+      font-family: var(--font-accent);
+      font-size: 28px;
+      font-weight: var(--weight-extrabold);
+      letter-spacing: -0.02em;
+      color: var(--color-text-primary);
+    }
+
+    .final-tag {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: var(--weight-regular);
+      letter-spacing: 0.15em;
+      color: var(--color-brand-primary);
+      text-transform: uppercase;
+    }
+
+    .final-contact {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: var(--weight-regular);
+      letter-spacing: 0.08em;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+    }
+
+    /* ==================== SECTION LABELS ==================== */
+    .section-label {
+      position: absolute;
+      top: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: var(--weight-medium);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-brand-secondary);
+      opacity: 0;
+      transform: translateX(-50%) translateY(-20px);
+      will-change: transform, opacity;
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 1080px) {
+      #ad-container { transform: scale(0.9); transform-origin: top center; }
+    }
+
+    @media (max-width: 768px) {
+      #ad-container { transform: scale(0.6); }
+      .services-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr; gap: 32px; }
+      .kinetic-text .char { font-size: 32px !important; }
+    }
+
+    @media (max-width: 480px) {
+      #ad-container { transform: scale(0.45); }
+    }
+
+    /* ==================== CONTROLS (for development) ==================== */
+    .ad-controls {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+      display: flex;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: var(--shadow-xl);
+    }
+
+    .ad-controls button {
+      padding: 8px 16px;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: var(--weight-semibold);
+      color: var(--color-text-primary);
+      background: transparent;
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all var(--duration-fast) var(--ease-out);
+    }
+
+    .ad-controls button:hover {
+      border-color: var(--color-brand-primary);
+      background: rgba(0, 212, 170, 0.1);
+    }
+
+    .ad-controls button.active {
+      border-color: var(--color-brand-primary);
+      background: var(--color-brand-primary);
+      color: var(--color-bg-primary);
+    }
+
+    .ad-timeline {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      height: 4px;
+      background: var(--color-neutral-800);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .ad-timeline-progress {
+      height: 100%;
+      background: var(--gradient-primary);
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+  </style>
+</head>
+<body>
+  <div id="ad-container">
+    <!-- Background Layers -->
+    <div class="bg-layer bg-base"></div>
+    <div class="bg-layer bg-gradient"></div>
+
+    <div class="bg-layer bg-floating-shapes">
+      <div class="floating-shape shape-1" data-speed="0.15" data-x="0.1" data-y="0.2"></div>
+      <div class="floating-shape shape-2" data-speed="0.12" data-x="0.9" data-y="0.15"></div>
+      <div class="floating-shape shape-3" data-speed="0.18" data-x="0.15" data-y="0.8"></div>
+      <div class="floating-shape shape-4" data-speed="0.1" data-x="0.8" data-y="0.75"></div>
+      <div class="floating-shape shape-5" data-speed="0.22" data-x="0.5" data-y="0.05"></div>
+      <div class="floating-shape shape-6" data-speed="0.14" data-x="0.3" data-y="0.6"></div>
+    </div>
+
+    <div class="bg-layer bg-grid"></div>
+    <div class="bg-layer bg-scanlines"></div>
+    <div class="bg-layer bg-vignette"></div>
+    <div class="bg-layer bg-noise"></div>
+
+    <!-- Content Layer -->
+    <div class="content-layer">
+      <!-- Scene 1: Intro - Logo Reveal -->
+      <div class="scene" id="scene-intro">
+        <div class="logo-group" id="logo-group">
+          <div class="logo-mark">
+            <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <div class="logo-name">
+            <span class="logo-brand text-accent weight-extrabold tracking-tight">AROVIA</span>
+            <span class="logo-tag text-display weight-regular tracking-widest text-brand">STUDIO</span>
+          </div>
+          <div class="logo-tagline text-body weight-regular tracking-widest text-secondary">We build digital products that scale</div>
+        </div>
+      </div>
+
+      <!-- Scene 2: Hook - Kinetic Typography -->
+      <div class="scene" id="scene-hook">
+        <div class="kinetic-text" id="hook-line-1" style="font-size: 48px; line-height: 1.1; font-weight: 800; font-family: var(--font-accent); color: var(--color-text-primary); letter-spacing: -0.02em;">
+          <!-- "We build" - chars injected by JS -->
+        </div>
+        <div class="kinetic-text line" id="hook-line-2" style="font-size: 48px; line-height: 1.1; font-weight: 800; font-family: var(--font-accent); color: var(--color-text-primary); letter-spacing: -0.02em; margin-top: -16px;">
+          <!-- "digital products" -->
+        </div>
+        <div class="kinetic-text line" id="hook-line-3" style="font-size: 72px; line-height: 1; font-weight: 800; font-family: var(--font-accent); color: var(--color-brand-primary); letter-spacing: -0.03em; margin-top: -8px;">
+          <!-- "that scale" -->
+        </div>
+        <div class="kinetic-text line" id="hook-line-4" style="font-size: 22px; line-height: 1.5; font-weight: 400; font-family: var(--font-body); color: var(--color-text-secondary); margin-top: 32px; max-width: 85%;">
+          <!-- "From concept to production. Fast, reliable, future-proof." -->
+        </div>
+      </div>
+
+      <!-- Scene 3: Services -->
+      <div class="scene" id="scene-services">
+        <div class="section-label" id="label-services">WHAT WE DO</div>
+        <div class="services-grid" id="services-grid">
+          <article class="service-card web" data-delay="0">
+            <div class="service-icon" style="background: linear-gradient(135deg, var(--color-brand-primary) 0%, var(--color-brand-primary-dark) 100%);">⚡</div>
+            <h3 class="service-title text-accent weight-extrabold tracking-tight">Web Applications</h3>
+            <p class="service-desc text-body weight-regular">Custom React/Next.js apps engineered for performance, accessibility, and scale.</p>
+          </article>
+          <article class="service-card strategy" data-delay="1">
+            <div class="service-icon" style="background: linear-gradient(135deg, var(--color-brand-secondary) 0%, var(--color-brand-secondary) 100%);">🎯</div>
+            <h3 class="service-title text-accent weight-extrabold tracking-tight">Product Strategy</h3>
+            <p class="service-desc text-body weight-regular">Discovery, architecture, and roadmap — from MVP to market-leading platforms.</p>
+          </article>
+          <article class="service-card devops" data-delay="2">
+            <div class="service-icon" style="background: linear-gradient(135deg, var(--color-brand-accent) 0%, var(--color-brand-accent) 100%);">🔧</div>
+            <h3 class="service-title text-accent weight-extrabold tracking-tight">DevOps & Cloud</h3>
+            <p class="service-desc text-body weight-regular">CI/CD, infrastructure as code, observability — AWS, Vercel, Kubernetes native.</p>
+          </article>
+          <article class="service-card design" data-delay="3">
+            <div class="service-icon" style="background: linear-gradient(135deg, var(--color-brand-accent-2) 0%, var(--color-brand-accent-2) 100%);">🎨</div>
+            <h3 class="service-title text-accent weight-extrabold tracking-tight">Design Systems</h3>
+            <p class="service-desc text-body weight-regular">Component libraries, tokens, motion specs — consistent UI at any scale.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Scene 4: Tech Stack -->
+      <div class="scene" id="scene-tech">
+        <div class="section-label" id="label-tech">OUR STACK</div>
+        <div class="tech-orbit" id="tech-orbit">
+          <div class="tech-center-glow"></div>
+          <!-- Orbital paths -->
+          <div class="tech-orbit-path" style="width: 266px; height: 266px;"></div>
+          <div class="tech-orbit-path" style="width: 456px; height: 456px;"></div>
+          <div class="tech-orbit-path" style="width: 646px; height: 646px;"></div>
+          <!-- Tech badges injected by JS -->
+        </div>
+      </div>
+
+      <!-- Scene 5: Proof - Stats -->
+      <div class="scene" id="scene-proof">
+        <div class="section-label" id="label-proof">RESULTS THAT SPEAK</div>
+        <div style="position: absolute; top: 180px; left: 50%; transform: translateX(-50%); font-family: var(--font-accent); font-size: 40px; font-weight: 800; color: var(--color-text-primary); letter-spacing: -0.02em; text-align: center;">Numbers don't lie</div>
+        <div class="stats-grid" id="stats-grid">
+          <div class="stat-item projects" data-value="50" data-suffix="+" data-delay="0">
+            <div class="stat-value"><span class="counter">0</span><span class="stat-suffix">+</span></div>
+            <div class="stat-label">Projects Delivered</div>
+          </div>
+          <div class="stat-item team" data-value="12" data-suffix="" data-delay="1">
+            <div class="stat-value"><span class="counter">0</span></div>
+            <div class="stat-label">Team Members</div>
+          </div>
+          <div class="stat-item retention" data-value="98" data-suffix="%" data-delay="2">
+            <div class="stat-value"><span class="counter">0</span><span class="stat-suffix">%</span></div>
+            <div class="stat-label">Client Retention</div>
+          </div>
+          <div class="stat-item roi" data-value="3" data-suffix="x" data-delay="3">
+            <div class="stat-value"><span class="counter">0</span><span class="stat-suffix">x</span></div>
+            <div class="stat-label">Avg ROI</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scene 6: CTA -->
+      <div class="scene" id="scene-cta">
+        <div class="cta-group" id="cta-group">
+          <button class="cta-button" id="cta-button">
+            <span>Start Your Project</span>
+          </button>
+          <div class="cta-arrow">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+            <span>Scroll to explore</span>
+          </div>
+        </div>
+        <div class="final-lockup" id="final-lockup">
+          <div class="final-mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <div class="final-name">
+            <span class="final-brand text-accent weight-extrabold tracking-tight">AROVIA</span>
+            <span class="final-tag text-display weight-regular tracking-widest text-brand">STUDIO</span>
+          </div>
+          <div class="final-contact text-body weight-regular tracking-widest text-muted">arovia.studio • hello@arovia.studio</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Development Controls -->
+  <div class="ad-controls" id="ad-controls">
+    <button data-scene="intro" class="active">Intro</button>
+    <button data-scene="hook">Hook</button>
+    <button data-scene="services">Services</button>
+    <button data-scene="tech">Tech Stack</button>
+    <button data-scene="proof">Proof</button>
+    <button data-scene="cta">CTA</button>
+    <button id="btn-play">▶ Play All</button>
+    <button id="btn-loop">⟳ Loop</button>
+  </div>
+
+  <div class="ad-timeline">
+    <div class="ad-timeline-progress" id="timeline-progress"></div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT - GSAP ANIMATIONS ==================== -->
+  <script>
+    gsap.registerPlugin(ScrollTrigger, TextPlugin);
+
+    // ==================== CONFIGURATION ====================
+    const CONFIG = {
+      fps: 60,
+      duration: 15, // seconds
+      totalFrames: 900,
+      scenes: {
+        intro: { start: 0, end: 90 },
+        hook: { start: 90, end: 240 },
+        services: { start: 240, end: 480 },
+        tech: { start: 480, end: 660 },
+        proof: { start: 660, end: 810 },
+        cta: { start: 810, end: 900 }
+      },
+      easings: {
+        expoOut: "expo.out",
+        circOut: "circ.out",
+        backOut: "back.out(1.7)",
+        spring: "elastic.out(1, 0.5)",
+        springSoft: "elastic.out(1, 0.7)"
+      }
+    };
+
+    // ==================== STATE ====================
+    let currentScene = 'intro';
+    let masterTimeline = null;
+    let isPlaying = false;
+    let loopMode = false;
+    let rafId = null;
+    let currentFrame = 0;
+
+    // ==================== DOM ELEMENTS ====================
+    const container = document.getElementById('ad-container');
+    const scenes = {
+      intro: document.getElementById('scene-intro'),
+      hook: document.getElementById('scene-hook'),
+      services: document.getElementById('scene-services'),
+      tech: document.getElementById('scene-tech'),
+      proof: document.getElementById('scene-proof'),
+      cta: document.getElementById('scene-cta')
+    };
+
+    const controls = document.getElementById('ad-controls');
+    const timelineProgress = document.getElementById('timeline-progress');
+    const playBtn = document.getElementById('btn-play');
+    const loopBtn = document.getElementById('btn-loop');
+
+    // ==================== UTILITY FUNCTIONS ====================
+    function frameToTime(frame) { return frame / CONFIG.fps; }
+    function timeToFrame(time) { return Math.round(time * CONFIG.fps); }
+    function getProgress() { return currentFrame / CONFIG.totalFrames; }
+
+    function showScene(sceneName) {
+      Object.values(scenes).forEach(s => s.classList.remove('active'));
+      if (scenes[sceneName]) scenes[sceneName].classList.add('active');
+      currentScene = sceneName;
+      updateControls();
+    }
+
+    function updateControls() {
+      controls.querySelectorAll('[data-scene]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.scene === currentScene);
+      });
+      timelineProgress.style.width = `${getProgress() * 100}%`;
+    }
+
+    function easeOutExpo(t) { return t === 1 ? 1 : 1 - Math.pow(2, -10 * t); }
+    function easeOutBack(t) { const c1 = 1.70158; const c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); }
+    function easeOutCirc(t) { return Math.sqrt(1 - Math.pow(t - 1, 2)); }
+
+    // ==================== FLOATING SHAPES ANIMATION ====================
+    function initFloatingShapes() {
+      const shapes = document.querySelectorAll('.floating-shape');
+      shapes.forEach((shape, i) => {
+        const speed = parseFloat(shape.dataset.speed) || 0.15;
+        const baseX = parseFloat(shape.dataset.x) * 1080;
+        const baseY = parseFloat(shape.dataset.y) * 1920;
+
+        gsap.to(shape, {
+          x: `+=${60 * (i % 2 === 0 ? 1 : -1)}`,
+          y: `+=${80 * (i % 3 === 0 ? 1 : -1)}`,
+          rotation: `+=${360 * (i % 2 === 0 ? 1 : -1)}`,
+          scale: 1.15,
+          duration: 20 / speed,
+          ease: "none",
+          repeat: -1,
+          yoyo: true,
+          modifiers: {
+            x: (x) => `${baseX + parseFloat(x)}px`,
+            y: (y) => `${baseY + parseFloat(y)}px`
+          }
+        });
+
+        // Fade in
+        gsap.fromTo(shape, { opacity: 0 }, { opacity: parseFloat(shape.style.opacity) || 0.05, duration: 2, delay: i * 0.2 });
+      });
+    }
+
+    // ==================== SCENE 1: INTRO - LOGO REVEAL ====================
+    function createIntroTimeline() {
+      const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
+      const logoGroup = document.getElementById('logo-group');
+      const logoMark = logoGroup.querySelector('.logo-mark');
+      const logoBrand = logoGroup.querySelector('.logo-brand');
+      const logoTag = logoGroup.querySelector('.logo-tag');
+      const logoTagline = logoGroup.querySelector('.logo-tagline');
+
+      tl.fromTo(logoGroup, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.2, ease: "elastic.out(1, 0.5)" }, 0)
+        .fromTo(logoMark, { scale: 0.5, rotation: -180 }, { scale: 1, rotation: 0, duration: 1, ease: "back.out(1.7)" }, 0.1)
+        .fromTo(logoBrand, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "back.out(1.7)" }, 0.3)
+        .fromTo(logoTag, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "back.out(1.7)" }, 0.4)
+        .fromTo(logoTagline, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "expo.out" }, 0.6)
+        .to(logoMark.querySelector('::before') || {}, { duration: 0 }); // Placeholder for CSS animation
+
+      return tl;
+    }
+
+    // ==================== SCENE 2: HOOK - KINETIC TYPOGRAPHY ====================
+    function createHookTimeline() {
+      const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
+
+      // Split text into characters
+      const lines = [
+        { id: 'hook-line-1', text: 'We build', style: 'hero', delay: 0 },
+        { id: 'hook-line-2', text: 'digital products', style: 'hero', delay: 0.33 },
+        { id: 'hook-line-3', text: 'that scale', style: 'stat', delay: 0.66 },
+        { id: 'hook-line-4', text: 'From concept to production. Fast, reliable, future-proof.', style: 'body', delay: 1.5 }
+      ];
+
+      lines.forEach(line => {
+        const el = document.getElementById(line.id);
+        if (!el) return;
+
+        if (line.style === 'body') {
+          // Word-level animation
+          const words = line.text.split(' ');
+          el.innerHTML = words.map(w => `<span class="word">${w}</span>`).join(' ');
+          const wordEls = el.querySelectorAll('.word');
+          wordEls.forEach((word, i) => {
+            tl.fromTo(word, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "back.out(1.7)" }, line.delay + i * 0.04);
+          });
+        } else {
+          // Character-level animation
+          const chars = line.text.split('');
+          const fontSize = line.style === 'stat' ? '72px' : '48px';
+          const color = line.style === 'stat' ? 'var(--color-brand-primary)' : 'var(--color-text-primary)';
+          const family = line.style === 'stat' ? 'var(--font-accent)' : 'var(--font-accent)';
+          const weight = '800';
+          const tracking = line.style === 'stat' ? '-0.03em' : '-0.02em';
+
+          el.innerHTML = chars.map(c => `<span class="char" style="font-size:${fontSize};color:${color};font-family:${family};font-weight:${weight};letter-spacing:${tracking};">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+          const charEls = el.querySelectorAll('.char');
+          charEls.forEach((char, i) => {
+            tl.fromTo(char, { y: 50, rotationX: 90, opacity: 0 }, { y: 0, rotationX: 0, opacity: 1, duration: 0.6, ease: "back.out(1.7)" }, line.delay + i * 0.02);
+          });
+        }
+      });
+
+      return tl;
+    }
+
+    // ==================== SCENE 3: SERVICES - 3D FLIP CARDS ====================
+    function createServicesTimeline() {
+      const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
+
+      // Section label
+      const label = document.getElementById('label-services');
+      tl.fromTo(label, { y: -20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "back.out(1.7)" }, 0);
+
+      // Service cards
+      const cards = document.querySelectorAll('.service-card');
+      cards.forEach((card, i) => {
+        const delay = parseFloat(card.dataset.delay) || i;
+        tl.fromTo(card,
+          { rotationY: 90, scale: 0.7, opacity: 0 },
+          { rotationY: 0, scale: 1, opacity: 1, duration: 1, ease: "back.out(1.7)" },
+          delay
+        );
+      });
+
+      return tl;
+    }
+
+    // ==================== SCENE 4: TECH STACK ORBIT ====================
+    function createTechTimeline() {
+      const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
+
+      const label = document.getElementById('label-tech');
+      tl.fromTo(label, { y: -20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "back.out(1.7)" }, 0);
+
+      // Create tech badges
+      const techs = [
+        { name: 'React', color: '#61DAFB', icon: '⚛', bg: true },
+        { name: 'Next.js', color: '#000', icon: '▲', bg: '#61DAFB' },
+        { name: 'TypeScript', color: '#3178C6', icon: 'TS', bg: false },
+        { name: 'Node.js', color: '#339933', icon: '◆', bg: false },
+        { name: 'PostgreSQL', color: '#4169E1', icon: '◇', bg: false },
+        { name: 'AWS', color: '#FF9900', icon: '☁', bg: false },
+        { name: 'Docker', color: '#2496ED', icon: '▲', bg: false },
+        { name: 'GraphQL', color: '#E10098', icon: '◈', bg: false },
+        { name: 'Tailwind', color: '#06B6D4', icon: '◆', bg: false },
+        { name: 'Prisma', color: '#2D3748', icon: '◇', bg: false }
+      ];
+
+      const orbit = document.getElementById('tech-orbit');
+      const badges = [];
+
+      techs.forEach((tech, i) => {
+        const badge = document.createElement('div');
+        badge.className = `tech-badge ${tech.name.toLowerCase().replace(/\./g, '').replace(/\s+/g, '-')}`;
+        badge.innerHTML = `<span class="icon">${tech.icon}</span><span class="label">${tech.name}</span>`;
+        orbit.appendChild(badge);
+        badges.push({ el: badge, index: i, tech });
+
+        // Initial position
+        const angle = (i / techs.length) * Math.PI * 2;
+        const ring = i % 3;
+        const radius = 380 * (0.35 + ring * 0.2);
+        gsap.set(badge, { x: Math.cos(angle) * radius, y: Math.sin(angle) * radius, scale: 0, opacity: 0 });
+
+        // Animate in
+        tl.fromTo(badge, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.7)" }, 0.2 + i * 0.05);
+      });
+
+      // Orbital animation (continuous)
+      badges.forEach(({ el, index, tech }) => {
+        const ring = index % 3;
+        const radius = 380 * (0.35 + ring * 0.2);
+        const duration = 20 + ring * 5;
+
+        gsap.to(el, {
+          motionPath: {
+            path: [
+              { x: Math.cos(0) * radius, y: Math.sin(0) * radius },
+              { x: Math.cos(Math.PI/2) * radius, y: Math.sin(Math.PI/2) * radius },
+              { x: Math.cos(Math.PI) * radius, y: Math.sin(Math.PI) * radius },
+              { x: Math.cos(Math.PI*1.5) * radius, y: Math.sin(Math.PI*1.5) * radius },
+              { x: Math.cos(Math.PI*2) * radius, y: Math.sin(Math.PI*2) * radius }
+            ],
+            curviness: 1,
+            autoRotate: false
+          },
+          duration: duration,
+          ease: "none",
+          repeat: -1,
+          immediateRender: false
+        });
+
+        // Floating scale
+        gsap.to(el, {
+          scale: 1.2,
+          duration: 2 + index * 0.3,
+          ease: "sine.inOut",
+          repeat: -1,
+          yoyo: true
+        });
+      });
+
+      return tl;
+    }
+
+    // ==================== SCENE 5: PROOF - STATS COUNTERS ====================
+    function createProofTimeline() {
+      const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
+
+      const label = document.getElementById('label-proof');
+      const subLabel = label.nextElementSibling;
+
+      tl.fromTo(label, { y: -20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "back.out(1.7)" }, 0)
+        .fromTo(subLabel, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "expo.out" }, 0.33);
+
+      // Stat counters
+      const stats = document.querySelectorAll('.stat-item');
+      stats.forEach((stat, i) => {
+        const delay = parseFloat(stat.dataset.delay) || i * 0.8;
+        const targetValue = parseInt(stat.dataset.value) || 0;
+        const suffix = stat.dataset.suffix || '';
+        const counter = stat.querySelector('.counter');
+
+        tl.fromTo(stat,
+          { y: 60, scale: 0.8, opacity: 0 },
+          { y: 0, scale: 1, opacity: 1, duration: 0.8, ease: "back.out(1.7)" },
+          delay
+        );
+
+        // Counter animation
+        if (counter) {
+          const obj = { val: 0 };
+          tl.to(obj, {
+            val: targetValue,
+            duration: 1.2,
+            ease: "expo.out",
+            onUpdate: () => {
+              counter.textContent = Math.floor(obj.val).toLocaleString();
+            }
+          }, delay + 0.3);
+        }
+      });
+
+      return tl;
+    }
+
+    // ==================== SCENE 6: CTA ====================
+    function createCTATimeline() {
+      const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
+
+      const ctaGroup = document.getElementById('cta-group');
+      const ctaButton = document.getElementById('cta-button');
+      const finalLockup = document.getElementById('final-lockup');
+
+      // CTA Button
+      tl.fromTo(ctaGroup, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.8, ease: "elastic.out(1, 0.5)" }, 0);
+
+      // Button pulse
+      gsap.to(ctaButton, {
+        scale: 1.03,
+        duration: 1,
+        ease: "sine.inOut",
+        repeat: -1,
+        yoyo: true
+      });
+
+      // Final lockup
+      tl.fromTo(finalLockup,
+        { y: 40, opacity: 0 },
+        { y: 0, opacity: 1, duration: 1, ease: "expo.out" },
+        0.5
+      );
+
+      return tl;
+    }
+
+    // ==================== MASTER TIMELINE ====================
+    function createMasterTimeline() {
+      masterTimeline = gsap.timeline({
+        paused: true,
+        onUpdate: () => {
+          currentFrame = Math.round(masterTimeline.time() * CONFIG.fps);
+          updateControls();
+        },
+        onComplete: () => {
+          if (loopMode) {
+            masterTimeline.restart();
+          } else {
+            isPlaying = false;
+            playBtn.textContent = '▶ Play All';
+          }
+        }
+      });
+
+      // Add scene timelines at correct positions (in seconds)
+      const sceneTimelines = [
+        { name: 'intro', tl: createIntroTimeline(), start: 0 },
+        { name: 'hook', tl: createHookTimeline(), start: 1.5 },
+        { name: 'services', tl: createServicesTimeline(), start: 4 },
+        { name: 'tech', tl: createTechTimeline(), start: 8 },
+        { name: 'proof', tl: createProofTimeline(), start: 11 },
+        { name: 'cta', tl: createCTATimeline(), start: 13.5 }
+      ];
+
+      sceneTimelines.forEach(({ name, tl, start }) => {
+        masterTimeline.add(tl, start);
+        // Show/hide scenes
+        masterTimeline.add(() => showScene(name), start);
+        if (sceneTimelines[sceneTimelines.indexOf({name}) + 1]) {
+          const nextStart = sceneTimelines[sceneTimelines.indexOf({name}) + 1].start;
+          masterTimeline.add(() => showScene(''), nextStart); // Hide after next starts
+        }
+      });
+
+      masterTimeline.duration(CONFIG.duration);
+      return masterTimeline;
+    }
+
+    // ==================== PLAYBACK CONTROLS ====================
+    function playAll() {
+      if (!masterTimeline) createMasterTimeline();
+      if (isPlaying) {
+        masterTimeline.pause();
+        isPlaying = false;
+        playBtn.textContent = '▶ Play All';
+        cancelAnimationFrame(rafId);
+      } else {
+        masterTimeline.play();
+        isPlaying = true;
+        playBtn.textContent = '⏸ Pause';
+        tick();
+      }
+    }
+
+    function tick() {
+      if (isPlaying) {
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    function toggleLoop() {
+      loopMode = !loopMode;
+      loopBtn.classList.toggle('active', loopMode);
+      loopBtn.textContent = loopMode ? '⟳ Loop ON' : '⟳ Loop';
+    }
+
+    function seekToScene(sceneName) {
+      if (!masterTimeline) createMasterTimeline();
+      const scene = CONFIG.scenes[sceneName];
+      if (scene) {
+        masterTimeline.seek(frameToTime(scene.start));
+        showScene(sceneName);
+        if (!isPlaying) {
+          masterTimeline.pause();
+        }
+      }
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    playBtn.addEventListener('click', playAll);
+    loopBtn.addEventListener('click', toggleLoop);
+
+    controls.querySelectorAll('[data-scene]').forEach(btn => {
+      btn.addEventListener('click', () => seekToScene(btn.dataset.scene));
+    });
+
+    // Keyboard controls
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON') return;
+      switch (e.key) {
+        case ' ': e.preventDefault(); playAll(); break;
+        case 'ArrowRight': masterTimeline?.timeScale(1.5); break;
+        case 'ArrowLeft': masterTimeline?.timeScale(0.5); break;
+        case '0': seekToScene('intro'); break;
+        case '1': seekToScene('hook'); break;
+        case '2': seekToScene('services'); break;
+        case '3': seekToScene('tech'); break;
+        case '4': seekToScene('proof'); break;
+        case '5': seekToScene('cta'); break;
+        case 'l': toggleLoop(); break;
+      }
+    });
+
+    // ==================== INITIALIZATION ====================
+    function init() {
+      // Set initial scene
+      showScene('intro');
+
+      // Start floating shapes
+      initFloatingShapes();
+
+      // Create master timeline (but keep paused)
+      createMasterTimeline();
+
+      // Auto-play on load (optional)
+      // setTimeout(playAll, 500);
+
+      console.log('Arovia Studio Ad initialized');
+      console.log('Controls: Space=Play/Pause, 0-5=Scenes, L=Loop, ←/→=Speed');
+    }
+
+    // Wait for fonts
+    document.fonts.ready.then(init);
+
+    // ==================== EXPORT FOR EXTERNAL USE ====================
+    window.AroviaAd = {
+      play: playAll,
+      pause: () => { if (masterTimeline) masterTimeline.pause(); isPlaying = false; playBtn.textContent = '▶ Play All'; },
+      seek: (time) => masterTimeline?.seek(time),
+      seekScene: seekToScene,
+      getTimeline: () => masterTimeline,
+      getFrame: () => currentFrame,
+      getProgress: getProgress,
+      config: CONFIG
+    };
+  </script>
+</body>
+</html>
