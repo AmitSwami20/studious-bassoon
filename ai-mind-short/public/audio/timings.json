@@ -1,0 +1,80 @@
+{
+  "fps": 30,
+  "sample_rate": 24000,
+  "total_sec": 33.467,
+  "total_frames": 1005,
+  "beats": [
+    {
+      "id": "beat1",
+      "text": "Imagine waking up one morning and discovering that an AI knows everything about you.",
+      "start_sec": 0.15,
+      "end_sec": 5.447,
+      "start_frame": 4,
+      "end_frame": 163,
+      "duration_sec": 5.297
+    },
+    {
+      "id": "beat2",
+      "text": "Your memories, your secrets, your fears, even the things you've never told anyone.",
+      "start_sec": 5.697,
+      "end_sec": 10.558,
+      "start_frame": 171,
+      "end_frame": 317,
+      "duration_sec": 4.861
+    },
+    {
+      "id": "beat3",
+      "text": "Sounds impossible, right?",
+      "start_sec": 10.838,
+      "end_sec": 12.354,
+      "start_frame": 325,
+      "end_frame": 371,
+      "duration_sec": 1.516
+    },
+    {
+      "id": "beat4",
+      "text": "But here's the scary part.",
+      "start_sec": 12.604,
+      "end_sec": 14.048,
+      "start_frame": 378,
+      "end_frame": 421,
+      "duration_sec": 1.444
+    },
+    {
+      "id": "beat5",
+      "text": "AI doesn't need to read your mind anymore. It only needs to understand your behaviour.",
+      "start_sec": 14.398,
+      "end_sec": 19.722,
+      "start_frame": 432,
+      "end_frame": 592,
+      "duration_sec": 5.323
+    },
+    {
+      "id": "beat6",
+      "text": "Every search, every click, every conversation teaches it something new about you.",
+      "start_sec": 19.972,
+      "end_sec": 24.841,
+      "start_frame": 599,
+      "end_frame": 745,
+      "duration_sec": 4.869
+    },
+    {
+      "id": "beat7",
+      "text": "And one day, the biggest question won't be whether AI can think like humans.",
+      "start_sec": 25.121,
+      "end_sec": 29.767,
+      "start_frame": 754,
+      "end_frame": 893,
+      "duration_sec": 4.646
+    },
+    {
+      "id": "beat8",
+      "text": "It will be whether humans can still think for themselves.",
+      "start_sec": 30.067,
+      "end_sec": 32.867,
+      "start_frame": 902,
+      "end_frame": 986,
+      "duration_sec": 2.8
+    }
+  ]
+}

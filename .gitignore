@@ -27,3 +27,7 @@ Thumbs.db
 
 # FFmpeg temp
 *.tmp.remotion/
+
+# Local TTS venv & models
+.tts-venv/
+.tts-models/
