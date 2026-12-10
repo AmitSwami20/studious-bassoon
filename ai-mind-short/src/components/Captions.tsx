@@ -6,46 +6,46 @@ import timingsData from "../../public/audio/timings.json";
 interface BeatTiming {
   id: string;
   text: string;
-  start_sec: number;
-  end_sec: number;
   start_frame: number;
   end_frame: number;
-  duration_sec: number;
 }
 
+/**
+ * Reference-style captions: 2-3 punchy words at a time, pure bold white
+ * with heavy black outline + drop shadow, centered in the lower third.
+ */
 export const Captions: React.FC = () => {
   const frame = useCurrentFrame();
-
   const beats: BeatTiming[] = timingsData.beats;
   const currentBeat = beats.find(
     (b) => frame >= b.start_frame && frame <= b.end_frame
   );
-
   if (!currentBeat) return null;
 
   const words = currentBeat.text.split(" ");
-  const beatDurationFrames = currentBeat.end_frame - currentBeat.start_frame;
-  const framesPerWord = beatDurationFrames / Math.max(words.length, 1);
+  const chunkSize = 2;
+  const chunks: string[] = [];
+  for (let i = 0; i < words.length; i += chunkSize) {
+    chunks.push(words.slice(i, i + chunkSize).join(" "));
+  }
+
+  const beatDuration = Math.max(1, currentBeat.end_frame - currentBeat.start_frame);
+  const framesPerChunk = beatDuration / Math.max(1, chunks.length);
   const localFrame = frame - currentBeat.start_frame;
-  const activeWordIndex = Math.min(
-    Math.floor(localFrame / framesPerWord),
-    words.length - 1
+  const chunkIndex = Math.min(
+    Math.floor(localFrame / framesPerChunk),
+    chunks.length - 1
   );
+  const chunkLocalFrame = localFrame - chunkIndex * framesPerChunk;
 
-  const entrance = spring({
-    frame: localFrame,
+  const pop = spring({
+    frame: chunkLocalFrame,
     fps: 30,
-    config: { damping: 14, stiffness: 140 },
+    config: { damping: 16, stiffness: 220, mass: 0.5 },
   });
-
-  const opacity = interpolate(entrance, [0, 1], [0, 1], {
+  const scale = interpolate(pop, [0, 1], [0.88, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
-  });
-  const translateY = interpolate(entrance, [0, 1], [40, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: (t) => 1 - Math.pow(1 - t, 3),
   });
 
   return (
@@ -53,47 +53,26 @@ export const Captions: React.FC = () => {
       style={{
         justifyContent: "flex-end",
         alignItems: "center",
-        paddingBottom: 280,
+        paddingBottom: 290,
         pointerEvents: "none",
       }}
     >
       <div
         style={{
-          width: "88%",
-          maxWidth: 950,
-          display: "flex",
-          flexWrap: "wrap",
-          justifyContent: "center",
-          gap: "14px 26px",
-          opacity,
-          transform: `translateY(${translateY}px)`,
+          transform: `scale(${scale})`,
+          fontFamily: theme.fonts.heading,
+          fontSize: 64,
+          fontWeight: 900,
+          color: "#FFFFFF",
           textAlign: "center",
+          maxWidth: 920,
+          lineHeight: 1.15,
+          letterSpacing: "-0.5px",
+          textShadow:
+            "0 6px 18px rgba(0,0,0,0.85), -4px -4px 0 #0F172A, 4px -4px 0 #0F172A, -4px 4px 0 #0F172A, 4px 4px 0 #0F172A, 0 -4px 0 #0F172A, 0 4px 0 #0F172A, -4px 0 0 #0F172A, 4px 0 0 #0F172A",
         }}
       >
-        {words.map((word, i) => {
-          const isActive = i === activeWordIndex;
-          const wordColor = isActive ? theme.colors.yellow : theme.colors.white;
-          const scale = isActive ? 1.04 : 1.0;
-
-          return (
-            <span
-              key={i}
-              style={{
-                display: "inline-block",
-                fontFamily: theme.fonts.heading,
-                fontSize: 52,
-                fontWeight: 800,
-                color: wordColor,
-                transform: `scale(${scale})`,
-                transition: "color 0.1s ease, transform 0.1s cubic-bezier(0.34, 1.56, 0.64, 1)",
-                textShadow:
-                  "0 4px 16px rgba(15, 23, 42, 0.95), -3px -3px 0 #0F172A, 3px -3px 0 #0F172A, -3px 3px 0 #0F172A, 3px 3px 0 #0F172A",
-              }}
-            >
-              {word}
-            </span>
-          );
-        })}
+        {chunks[chunkIndex]}
       </div>
     </AbsoluteFill>
   );

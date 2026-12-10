@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, interpolate, spring } from "remotion";
 import { theme } from "../theme";
 import { CartoonCharacter } from "../components/CartoonCharacter";
+import { Scene1Bedroom3D } from "../components/Scene1Bedroom3D";
 
 // Helper for multi-layered background
 const CartoonBackground: React.FC<{
@@ -111,37 +112,12 @@ const CartoonBackground: React.FC<{
 
 export const Scene1: React.FC<{ startFrame: number; endFrame: number }> = ({ startFrame, endFrame }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
   const localFrame = frame - startFrame;
   if (localFrame < 0 || localFrame > endFrame - startFrame) return null;
 
-  const entrance = spring({ frame: localFrame, fps, config: { damping: 14, stiffness: 120 } });
-  const scale = interpolate(entrance, [0, 1], [0.85, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const phoneY = Math.sin(localFrame * 0.12) * 12;
-  const eyePulse = Math.sin(localFrame * 0.25) * 0.35 + 0.65;
-
   return (
-    <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
-      <CartoonBackground bgType="bedroom" />
-      <div style={{ position: "relative", width: 1080, height: 1920, transform: `scale(${scale})`, zIndex: 10 }}>
-        {/* Character sitting up beside bed */}
-        <div style={{ position: "absolute", top: 610, left: 160 }}>
-          <CartoonCharacter outfit="pajamas" pose="waking" expression="yawn" size={460} glowColor={theme.colors.skyTop} />
-        </div>
-
-        {/* Floating smartphone with AI eye over nightstand */}
-        <div style={{ position: "absolute", top: 630, right: 125, width: 170, height: 280, background: "#0F172A", borderRadius: 26, border: `5px solid ${theme.colors.cyan}`, boxShadow: `0 0 35px ${theme.colors.cyanGlow}`, transform: `translateY(${phoneY}px) rotate(6deg)`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: 15 }}>
-          <div style={{ width: 64, height: 64, borderRadius: "50%", background: `radial-gradient(circle, ${theme.colors.cyan} 0%, rgba(6,182,212,0.2) 70%)`, boxShadow: `0 0 ${25 * eyePulse}px ${theme.colors.cyan}`, display: "flex", justifyContent: "center", alignItems: "center" }}>
-            <div style={{ width: 20, height: 20, borderRadius: "50%", background: theme.colors.white }} />
-          </div>
-          <div style={{ marginTop: 18, fontFamily: theme.fonts.heading, fontSize: 14, color: theme.colors.cyan, fontWeight: 800 }}>AI_CORE.exe</div>
-        </div>
-
-        {/* Floating Location Tag cleanly above phone */}
-        <div style={{ position: "absolute", top: 530, right: 110, background: "#0F172A", border: `3px solid ${theme.colors.cyan}`, padding: "10px 20px", borderRadius: 16, fontFamily: theme.fonts.heading, fontSize: 18, color: theme.colors.cyan, fontWeight: 800, transform: `translateY(${phoneY * -0.6}px) rotate(-4deg)`, boxShadow: `0 8px 20px rgba(0,0,0,0.35)` }}>
-          LOC: 37.7749° N
-        </div>
-      </div>
+    <AbsoluteFill>
+      <Scene1Bedroom3D localFrame={localFrame} />
     </AbsoluteFill>
   );
 };
