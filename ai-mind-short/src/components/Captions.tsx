@@ -16,7 +16,6 @@ interface BeatTiming {
 export const Captions: React.FC = () => {
   const frame = useCurrentFrame();
 
-  // Find current beat based on global frame
   const beats: BeatTiming[] = timingsData.beats;
   const currentBeat = beats.find(
     (b) => frame >= b.start_frame && frame <= b.end_frame
@@ -36,14 +35,14 @@ export const Captions: React.FC = () => {
   const entrance = spring({
     frame: localFrame,
     fps: 30,
-    config: { damping: 12, stiffness: 120 },
+    config: { damping: 14, stiffness: 140 },
   });
 
   const opacity = interpolate(entrance, [0, 1], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const translateY = interpolate(entrance, [0, 1], [30, 0], {
+  const translateY = interpolate(entrance, [0, 1], [40, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: (t) => 1 - Math.pow(1 - t, 3),
@@ -54,18 +53,18 @@ export const Captions: React.FC = () => {
       style={{
         justifyContent: "flex-end",
         alignItems: "center",
-        paddingBottom: 320, // safely inside bottom safe zone
+        paddingBottom: 280,
         pointerEvents: "none",
       }}
     >
       <div
         style={{
-          width: "85%",
-          maxWidth: 900,
+          width: "88%",
+          maxWidth: 950,
           display: "flex",
           flexWrap: "wrap",
           justifyContent: "center",
-          gap: "14px 20px",
+          gap: "14px 26px",
           opacity,
           transform: `translateY(${translateY}px)`,
           textAlign: "center",
@@ -73,8 +72,8 @@ export const Captions: React.FC = () => {
       >
         {words.map((word, i) => {
           const isActive = i === activeWordIndex;
-          const wordColor = isActive ? theme.colors.cyan : theme.colors.white;
-          const scale = isActive ? 1.07 : 1.0;
+          const wordColor = isActive ? theme.colors.yellow : theme.colors.white;
+          const scale = isActive ? 1.04 : 1.0;
 
           return (
             <span
@@ -82,13 +81,13 @@ export const Captions: React.FC = () => {
               style={{
                 display: "inline-block",
                 fontFamily: theme.fonts.heading,
-                fontSize: 48,
+                fontSize: 52,
                 fontWeight: 800,
                 color: wordColor,
                 transform: `scale(${scale})`,
-                transition: "color 0.15s ease, transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1)",
+                transition: "color 0.1s ease, transform 0.1s cubic-bezier(0.34, 1.56, 0.64, 1)",
                 textShadow:
-                  "0 4px 12px rgba(0, 0, 0, 0.9), 0 0 30px rgba(0, 0, 0, 0.8), -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000",
+                  "0 4px 16px rgba(15, 23, 42, 0.95), -3px -3px 0 #0F172A, 3px -3px 0 #0F172A, -3px 3px 0 #0F172A, 3px 3px 0 #0F172A",
               }}
             >
               {word}
